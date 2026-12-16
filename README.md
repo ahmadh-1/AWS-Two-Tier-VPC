@@ -138,13 +138,3 @@ NAT Gateways and public IPv4 addresses are billed by the hour, so delete the pro
 4. Detach and delete the Internet Gateway.
 5. Delete the subnets and the custom route tables.
 6. Delete the VPC.
-
-## Next Steps
-
-- Add a second Availability Zone with another private subnet and NAT Gateway for high availability. Both subnets are currently in `eu-west-2a`.
-- Attach an Elastic IP to the bastion host.
-- Replace the bastion with AWS Systems Manager Session Manager, so no inbound SSH is needed.
-- Rebuild the project in Terraform.
-- # Add an Application Load Balancer in the public tier in front of an app running in the private tier.
-- I confirmed bastion access by connecting from the public instance to the private instance over SSH.
-- I confirmed outbound access through the NAT Gateway by sending an HTTPS request (ping google.com) from the private instance.
