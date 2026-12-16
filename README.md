@@ -94,7 +94,7 @@ The resource map below shows how the pieces connect.
 
 <!-- TODO: add screenshots/10-security-groups.png (inbound rules for both security groups, with your IP blurred) -->
 
-![Security group inbound rules](screenshots/10-security-groups.png)
+![Security group inbound rules](screenshots/10-security-groups-stacked.png)
 
 ## Validation
 
