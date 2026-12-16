@@ -4,7 +4,7 @@
 
 I designed and deployed a two-tier network on AWS that separates public-facing resources from private workloads. The VPC has a public subnet and a private subnet. The private subnet has outbound-only internet access through a NAT Gateway, and I reach it over SSH through a bastion host in the public subnet. Security groups control who can connect to each tier.
 
-![Architecture diagram](diagrams/two-tier-vpc-architecture.svg)
+![Architecture diagram](diagrams/two-tier-vpc-architecture-new.svg)
 
 ## Architecture at a Glance
 
