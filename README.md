@@ -64,12 +64,6 @@ The resource map below shows how the pieces connect.
 
 ![Private route table details](screenshots/09-private-route-table-details.png)
 
-### Routing
-
-- Public route table: I routed 0.0.0.0/0 to the Internet Gateway, so my public EC2 can send and receive internet traffic.
-- Private route table: I routed 0.0.0.0/0 to the NAT Gateway, so my private EC2 can reach the internet without being reachable from it.
-- Local route: I kept the default 10.0.0.0/16 route in both, so my public EC2 can reach the private one over SSH.
-
 ### Compute
 
 - I launched a public EC2 instance with a public IPv4 address, which I also used as the bastion host.
