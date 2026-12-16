@@ -33,7 +33,7 @@ The resource map below shows how the pieces connect.
 - I deployed a regional NAT Gateway, backed by an Elastic IP, so the private subnet has outbound-only internet access. A regional NAT Gateway is not placed in a subnet, and it needs the Internet Gateway to be attached to the VPC.
 
 <details>
-<summary>Screenshots: VPC, subnets and Internet Gateway</summary>
+Screenshots: VPC, subnets and Internet Gateway
 
 ![VPC details](screenshots/01-vpc-details.png)
 
