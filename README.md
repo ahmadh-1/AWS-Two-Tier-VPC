@@ -8,17 +8,17 @@ I designed and deployed a two-tier network on AWS that separates public-facing r
 
 ## Architecture at a Glance
 
-| Component           | Configuration                                               |
-| ------------------- | ----------------------------------------------------------- |
-| VPC                 | `10.0.0.0/16` in `eu-west-2` (London)                       |
-| Public subnet       | `10.0.1.0/24` in `eu-west-2a`                               |
-| Private subnet      | `10.0.3.0/24` in `eu-west-2a`                               |
-| Internet Gateway    | Attached to the VPC                                         |
-| NAT Gateway         | In the public subnet, backed by an Elastic IP               |
-| Public route table  | `10.0.0.0/16` → local, `0.0.0.0/0` → Internet Gateway       |
-| Private route table | `10.0.0.0/16` → local, `0.0.0.0/0` → NAT Gateway            |
-| Bastion host        | Ubuntu EC2 in the public subnet, with a public IPv4 address |
-| Private instance    | Ubuntu EC2 in the private subnet, with no public IP         |
+| Component           | Configuration                                                          |
+| ------------------- | ---------------------------------------------------------------------- |
+| VPC                 | `10.0.0.0/16` in `eu-west-2` (London)                                  |
+| Public subnet       | `10.0.1.0/24` in `eu-west-2a`                                          |
+| Private subnet      | `10.0.3.0/24` in `eu-west-2a`                                          |
+| Internet Gateway    | Attached to the VPC                                                    |
+| NAT Gateway         | Regional NAT Gateway (not placed in a subnet), backed by an Elastic IP |
+| Public route table  | `10.0.0.0/16` → local, `0.0.0.0/0` → Internet Gateway                  |
+| Private route table | `10.0.0.0/16` → local, `0.0.0.0/0` → NAT Gateway                       |
+| Bastion host        | Ubuntu EC2 in the public subnet, with a public IPv4 address            |
+| Private instance    | Ubuntu EC2 in the private subnet, with no public IP                    |
 
 The resource map below shows how the pieces connect.
 
@@ -30,7 +30,7 @@ The resource map below shows how the pieces connect.
 
 - I created a VPC (`10.0.0.0/16`) and split it into a public subnet (`10.0.1.0/24`) and a private subnet (`10.0.3.0/24`).
 - I attached an Internet Gateway to give the public subnet inbound and outbound internet access.
-- I deployed a NAT Gateway, backed by an Elastic IP, in the public subnet so the private subnet has outbound-only internet access.
+- I deployed a regional NAT Gateway, backed by an Elastic IP, so the private subnet has outbound-only internet access. A regional NAT Gateway is not placed in a subnet, and it needs the Internet Gateway to be attached to the VPC.
 
 <details>
 <summary>Screenshots: VPC, subnets and Internet Gateway</summary>
@@ -44,8 +44,6 @@ The resource map below shows how the pieces connect.
 ![Internet Gateway details](screenshots/05-internet-gateway.png)
 
 </details>
-
-<!-- TODO: add screenshots/11-nat-gateway.png (NAT gateway details page showing the Elastic IP and the public subnet) -->
 
 ![NAT Gateway details](screenshots/11-nat-gateway.png)
 
@@ -66,12 +64,6 @@ The resource map below shows how the pieces connect.
 
 ![Private route table details](screenshots/09-private-route-table-details.png)
 
-# </details>
-
-- I created a VPC (10.0.0.0/16) and split it into a public subnet and a private subnet.
-- I attached an Internet Gateway to give the public subnet inbound and outbound internet access.
-- I deployed a NAT Gateway, backed by an Elastic IP, in the public subnet so the private subnet has outbound-only internet access.
-
 ### Routing
 
 - Public route table: I routed 0.0.0.0/0 to the Internet Gateway, so my public EC2 can send and receive internet traffic.
@@ -82,17 +74,15 @@ The resource map below shows how the pieces connect.
 
 - I launched a public EC2 instance with a public IPv4 address, which I also used as the bastion host.
 
-- # I launched a private EC2 instance with no public IP, so it is only reachable from inside the VPC.
+- I launched a private EC2 instance with no public IP, so it is only reachable from inside the VPC.
 - I launched a private EC2 instance with no public IP, so it's reachable only from inside the VPC.
 
 ### Security Controls
 
-- # I restricted the public EC2's security group to allow SSH only from my own public IP (`/32`).
+- I restricted the public EC2's security group to allow SSH only from my own public IP (`/32`).
 - I restricted the public EC2's security group to allow SSH only from my own public IP (/32).
 - I restricted the private EC2's security group to allow SSH only from the public EC2's security group, using a security group reference instead of a CIDR range.
-- I gave each instance its own key pair and used SSH agent forwarding, so no private key is stored on the internet-facing instance.
-
-<!-- TODO: add screenshots/10-security-groups.png (inbound rules for both security groups, with your IP blurred) -->
+- Each instance share a key pair and use SSH agent forwarding, so no private key is stored on the internet-facing instance.
 
 ![Security group inbound rules](screenshots/10-security-groups-stacked.png)
 
