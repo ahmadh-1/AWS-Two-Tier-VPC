@@ -10,10 +10,10 @@ I designed and deployed a two-tier network on AWS that seperates public facing r
 
 ### Network
 
-I created a VPC (10.0.0.0/16) and split it into a public subnet and a private subnet.
+<li>I created a VPC (10.0.0.0/16) and split it into a public subnet and a private subnet.
 I attached an Internet Gateway to give the public subnet inbound and outbound internet access.
 I deployed a NAT Gateway, backed by an Elastic IP, in the public subnet so the private subnet has outbound-only internet access.
-
+</li>
 ### Routing
 
 Public route table: I routed 0.0.0.0/0 to the Internet Gateway, so my public EC2 can send and receive internet traffic.
