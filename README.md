@@ -93,8 +93,8 @@ The resource map below shows how the pieces connect.
 
 <<<<<<< HEAD
 
-- # I restricted the public EC2's security group to allow SSH and HTTP only from my own public IP (`/32`).
-- I restricted the public EC2's security group to allow SSH and HTTP only from my own public IP (/32).
+- # I restricted the public EC2's security group to allow SSH only from my own public IP (`/32`).
+- I restricted the public EC2's security group to allow SSH only from my own public IP (/32).
   > > > > > > > fae5b2d3deac2840c9a4849399c9913fcd7daf7b
 - I restricted the private EC2's security group to allow SSH only from the public EC2's security group, using a security group reference instead of a CIDR range.
 - I gave each instance its own key pair and used SSH agent forwarding, so no private key is stored on the internet-facing instance.
