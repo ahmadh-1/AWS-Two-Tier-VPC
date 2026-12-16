@@ -28,8 +28,6 @@ The resource map below shows how the pieces connect.
 
 ### Network
 
-<<<<<<< HEAD
-
 - I created a VPC (`10.0.0.0/16`) and split it into a public subnet (`10.0.1.0/24`) and a private subnet (`10.0.3.0/24`).
 - I attached an Internet Gateway to give the public subnet inbound and outbound internet access.
 - I deployed a NAT Gateway, backed by an Elastic IP, in the public subnet so the private subnet has outbound-only internet access.
@@ -79,29 +77,23 @@ The resource map below shows how the pieces connect.
 - Public route table: I routed 0.0.0.0/0 to the Internet Gateway, so my public EC2 can send and receive internet traffic.
 - Private route table: I routed 0.0.0.0/0 to the NAT Gateway, so my private EC2 can reach the internet without being reachable from it.
 - Local route: I kept the default 10.0.0.0/16 route in both, so my public EC2 can reach the private one over SSH.
-  > > > > > > > fae5b2d3deac2840c9a4849399c9913fcd7daf7b
 
 ### Compute
 
 - I launched a public EC2 instance with a public IPv4 address, which I also used as the bastion host.
-  <<<<<<< HEAD
+
 - # I launched a private EC2 instance with no public IP, so it is only reachable from inside the VPC.
 - I launched a private EC2 instance with no public IP, so it's reachable only from inside the VPC.
-  > > > > > > > fae5b2d3deac2840c9a4849399c9913fcd7daf7b
 
 ### Security Controls
 
-<<<<<<< HEAD
-
 - # I restricted the public EC2's security group to allow SSH only from my own public IP (`/32`).
 - I restricted the public EC2's security group to allow SSH only from my own public IP (/32).
-  > > > > > > > fae5b2d3deac2840c9a4849399c9913fcd7daf7b
 - I restricted the private EC2's security group to allow SSH only from the public EC2's security group, using a security group reference instead of a CIDR range.
 - I gave each instance its own key pair and used SSH agent forwarding, so no private key is stored on the internet-facing instance.
 
 <!-- TODO: add screenshots/10-security-groups.png (inbound rules for both security groups, with your IP blurred) -->
 
-<<<<<<< HEAD
 ![Security group inbound rules](screenshots/10-security-groups.png)
 
 ## Validation
@@ -156,4 +148,3 @@ NAT Gateways and public IPv4 addresses are billed by the hour, so delete the pro
 - # Add an Application Load Balancer in the public tier in front of an app running in the private tier.
 - I confirmed bastion access by connecting from the public instance to the private instance over SSH.
 - I confirmed outbound access through the NAT Gateway by sending an HTTPS request (ping google.com) from the private instance.
-  > > > > > > > fae5b2d3deac2840c9a4849399c9913fcd7daf7b
