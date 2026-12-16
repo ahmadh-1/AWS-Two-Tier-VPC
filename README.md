@@ -98,7 +98,7 @@ The resource map below shows how the pieces connect.
 
 **3. The private instance egresses through the NAT Gateway.** Running `curl ifconfig.me` on the private instance returns the NAT Gateway's Elastic IP (`51.24.29.222`), not an address of the instance itself.
 
-![curl ifconfig.me from the private instance](screenshots/14-nat-test.png)
+[curl ifconfig.me from the private instance](screenshots/14-nat-test.png)
 
 ```bash
 # Laptop -> bastion
